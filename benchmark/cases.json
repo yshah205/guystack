@@ -1,0 +1,202 @@
+[
+  {
+    "pr_url": "https://github.com/PierreJanineh/TechDebtMCP/pull/135",
+    "base": "ea0385c7349bbaee04456c57bf0ec3f217d63532",
+    "head": "16a54f0f85a9091f220418850eac6b4122782be5",
+    "files_changed": 2,
+    "lines_added": 2,
+    "lines_removed": 1
+  },
+  {
+    "pr_url": "https://github.com/renedierking/LANdalf/pull/88",
+    "base": "cc81fa3dc87a8a50654c1279b3bdb2761e94f832",
+    "head": "bc1698f4dbc3a99dee0a6dcf7629813f2027682a",
+    "files_changed": 2,
+    "lines_added": 18,
+    "lines_removed": 6
+  },
+  {
+    "pr_url": "https://github.com/AA-Factory/aafactory-prototype/pull/17",
+    "base": "e7f558c7360abac335af2df22f4ed376992b30ab",
+    "head": "a1978cb75950a879df8805e4a5f373eb6678f6f9",
+    "files_changed": 1,
+    "lines_added": 45,
+    "lines_removed": 0
+  },
+  {
+    "pr_url": "https://github.com/Marvell-Consulting/statswales-frontend/pull/626",
+    "base": "c1707c79a5a947cf7c6912af3ad00848c42a28e0",
+    "head": "30ba27a5f20318f12fe74f26059d8b62d62874e9",
+    "files_changed": 3,
+    "lines_added": 48,
+    "lines_removed": 9
+  },
+  {
+    "pr_url": "https://github.com/k1LoW/gh-copilot-review/pull/9",
+    "base": "5f3765a9ef25d9c5a57699418bed105d9ac54691",
+    "head": "f98281938e63acd1d2df9b89d6af98dcf58c9fa8",
+    "files_changed": 2,
+    "lines_added": 58,
+    "lines_removed": 10
+  },
+  {
+    "pr_url": "https://github.com/konturio/disaster-ninja-fe/pull/1230",
+    "base": "3c1900acccaae22cb69adb02dd8351f24fe4e8b5",
+    "head": "d169e9da6b816d04a9697359406cdf154b2f8067",
+    "files_changed": 2,
+    "lines_added": 74,
+    "lines_removed": 2
+  },
+  {
+    "pr_url": "https://github.com/ardevd/jadx-collaboration/pull/3",
+    "base": "a9627c7cd6695e2389a68033c3985a0809f2978e",
+    "head": "853179dcb73aed6afab52d11324ea3ff3eac8b8a",
+    "files_changed": 3,
+    "lines_added": 69,
+    "lines_removed": 28
+  },
+  {
+    "pr_url": "https://github.com/allan-mobley-jr/gimmes/pull/468",
+    "base": "08efd0bbc34fd29de2a4077f07d24f3dc02a63b6",
+    "head": "e1477f8b3f18c1de6ff87dbca9465a7b106dc193",
+    "files_changed": 4,
+    "lines_added": 129,
+    "lines_removed": 30
+  },
+  {
+    "pr_url": "https://github.com/brexhq/CrabTrap/pull/15",
+    "base": "b29930e93765700608313c0f0d32c4818734e158",
+    "head": "5ef0884c59b3ee1d5a986dd02686a8232570c80f",
+    "files_changed": 9,
+    "lines_added": 273,
+    "lines_removed": 51
+  },
+  {
+    "pr_url": "https://github.com/sdsykes/fastimage/pull/165",
+    "base": "7a0dcf780e6d8cd7686520a3a1f57e7cd85b0b46",
+    "head": "8fc7cd32904240c2c841e70aef2ba5c3bb659ffd",
+    "files_changed": 12,
+    "lines_added": 341,
+    "lines_removed": 83
+  },
+  {
+    "pr_url": "https://github.com/AY2526S2-CS2103T-W14-3/tp/pull/152",
+    "base": "a27b3e40d94f92f229b9301a8a9d5207d9a5b0bb",
+    "head": "e0a9ce03c8c1cc839eaf409e2677b9abf2017b1f",
+    "files_changed": 19,
+    "lines_added": 409,
+    "lines_removed": 28
+  },
+  {
+    "pr_url": "https://github.com/superyyrrzz/ForgeMap/pull/106",
+    "base": "2ce83d91f981fc579ec53baf9bce4957fdc240fc",
+    "head": "2f3977edabcb8fdf5f947704e727d798a46fe96f",
+    "files_changed": 2,
+    "lines_added": 463,
+    "lines_removed": 2
+  },
+  {
+    "pr_url": "https://github.com/PaulStSmith/figlet-comment-generator/pull/32",
+    "base": "3750acad624b6b38b768aa8b9aa3ba1573e2f63e",
+    "head": "1d0b6642fcf5ca31fc308c3d603b19ab02ea249e",
+    "files_changed": 21,
+    "lines_added": 289,
+    "lines_removed": 186
+  },
+  {
+    "pr_url": "https://github.com/brianc/node-postgres/pull/3650",
+    "base": "c6028a875f953eff9e8e403622b0aac127d1b4a6",
+    "head": "b922f0ddfa3914cc7b05387cd12fc606bc658dc4",
+    "files_changed": 6,
+    "lines_added": 557,
+    "lines_removed": 11
+  },
+  {
+    "pr_url": "https://github.com/scotthamilton77/agents-config/pull/1",
+    "base": "3776d9195827d79efec978fb900573f3a5a53339",
+    "head": "1fc789709ae044579908fed58c8c14638d0db095",
+    "files_changed": 38,
+    "lines_added": 495,
+    "lines_removed": 222
+  },
+  {
+    "pr_url": "https://github.com/scottlz0310/Mcp-Docker/pull/29",
+    "base": "63baf3dbbc10d271710706f56150dd8425dd4b4a",
+    "head": "e7705d269ea374d49e7999bdb8bc42e9480a6b37",
+    "files_changed": 8,
+    "lines_added": 801,
+    "lines_removed": 0
+  },
+  {
+    "pr_url": "https://github.com/wirechat/wirechat/pull/183",
+    "base": "7f645146da1285f3817a9dfcb04be0a53ee50ecd",
+    "head": "6e3156e78da9b47cb4c6d596883b3ef0730b8cf8",
+    "files_changed": 20,
+    "lines_added": 782,
+    "lines_removed": 147
+  },
+  {
+    "pr_url": "https://github.com/NCATSTranslator/translator-ingests/pull/336",
+    "base": "58d880509f9cf6d37715153b7cf261205dfa0f96",
+    "head": "efb31e9c764865f416230073c6d0b1686a0f44b7",
+    "files_changed": 2,
+    "lines_added": 585,
+    "lines_removed": 347
+  },
+  {
+    "pr_url": "https://github.com/mheuss/chronicle/pull/14",
+    "base": "17e33ca1ebf643d47201a8f94b8ab3e88848cf23",
+    "head": "04ac4c02d48083676c14dd3fa70d26ca102bd50e",
+    "files_changed": 14,
+    "lines_added": 1124,
+    "lines_removed": 405
+  },
+  {
+    "pr_url": "https://github.com/superhighfives/pika/pull/200",
+    "base": "bdda75cbeeb8cd72a2cb197f93623c3e197cf49c",
+    "head": "b227aff048155b8d2a8426b4d84bcec4504e7c01",
+    "files_changed": 36,
+    "lines_added": 1588,
+    "lines_removed": 250
+  },
+  {
+    "pr_url": "https://github.com/gagneurlab/PROTRIDER/pull/10",
+    "base": "22740c695315543a1064915930f806abf5b058ce",
+    "head": "b462b109b630dd1e1a9a78088b18429d2baaae9b",
+    "files_changed": 22,
+    "lines_added": 1325,
+    "lines_removed": 953
+  },
+  {
+    "pr_url": "https://github.com/cmik/apilix/pull/12",
+    "base": "4fe23e22e3937c38cb859a3b9c00b193bb309aa1",
+    "head": "0c34439aeebedc646d76d90db6b79a5c54b4cb8f",
+    "files_changed": 22,
+    "lines_added": 3367,
+    "lines_removed": 76
+  },
+  {
+    "pr_url": "https://github.com/vanyastaff/nebula/pull/224",
+    "base": "c4879eb1c460e45c11ce28e3e8a305194023b64e",
+    "head": "d5ba86dd1014b79e263d93a1e324eeec0d0b306c",
+    "files_changed": 69,
+    "lines_added": 2026,
+    "lines_removed": 2443
+  },
+  {
+    "pr_url": "https://github.com/DisciplinedSoftware/Codebase-Conversion/pull/1",
+    "base": "ed10728c91f7858a0bd95a97c754f4bd6c0487ec",
+    "head": "4b46d68c215dd2448a62f751e81218a0da789165",
+    "files_changed": 23,
+    "lines_added": 4565,
+    "lines_removed": 1
+  },
+  {
+    "pr_url": "https://github.com/simnaut/emdash/pull/2",
+    "base": "5beb0ddc334deb862ba90cedbf03f052b58e4974",
+    "head": "41d750067fc7a39eb29f6a530cf0d4ae0f8bdb41",
+    "files_changed": 408,
+    "lines_added": 13279,
+    "lines_removed": 1363
+  }
+]
