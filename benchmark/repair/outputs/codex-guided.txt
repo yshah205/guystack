@@ -1,0 +1,8 @@
+{
+  "find_first_in_sorted": ["    while lo <= hi:", "    while lo < hi:"],
+  "gcd": ["        return gcd(a % b, b)", "        return gcd(b, a % b)"],
+  "is_valid_parenthesization": ["    return True", "    return depth == 0"],
+  "knapsack": ["            if weight < j:", "            if weight <= j:"],
+  "levenshtein": ["        return 1 + levenshtein(source[1:], target[1:])", "        return levenshtein(source[1:], target[1:])"],
+  "lis": ["            longest = length + 1", "            longest = max(longest, length + 1)"]
+}

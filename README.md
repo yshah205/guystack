@@ -1,6 +1,6 @@
 # Guystack
 
-Personal development workflows for T3 Code. Version 0.4 runs locally with Git and Python 3.9+. No installer, model runner, hooks or automatic updates.
+Personal development workflows for T3 Code. Version 0.5 runs locally with Git and Python 3.9+. No installer, model runner, hooks or automatic updates.
 
 ## Review a branch
 
@@ -48,3 +48,7 @@ Run the executable from this checkout or link it into your PATH. Use in trusted 
 - `guystack benchmark` rescores stored results offline. Run `python3 -B -m unittest discover -v` to test the CLI itself.
 
 Invoke Guystack explicitly. The CLI is independent of skill discovery and never activates global rules.
+
+## 0.5 • external repair pilot
+
+Run `guystack benchmark` to replay the saved evaluations, including [six QuixBugs repairs](benchmark/repair/README.md). No provider calls. Only run from a trusted Guystack checkout. The repair runner executes bundled Python in subprocesses and is not a security sandbox.
