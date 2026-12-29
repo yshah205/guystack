@@ -59,8 +59,9 @@ def score(raw):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] in ("base","guided"):
+    if len(sys.argv)>1 and sys.argv[1] in ("base","guided"):
         print(prompt(sys.argv[1]=="guided"))
     else:
         for f in sorted((ROOT/"results").glob("*.txt")):
+            if f.name.startswith("triage-"): continue
             print(f.stem,score(f.read_text()))
