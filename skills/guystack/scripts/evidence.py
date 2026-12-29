@@ -1,4 +1,4 @@
-"""Read committed Git objects only. No checkout, external diff or text conversion."""
+"""Summarize Git status and read committed evidence. No checkout, external diff or text conversion."""
 import argparse
 import subprocess
 import sys
@@ -14,6 +14,37 @@ def commit(ref):
     return git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
 
 
+def local_scope():
+    raw = git("--no-optional-locks", "status", "--porcelain=v1", "-z",
+              "--no-renames", "--untracked-files=all", "--ignore-submodules=none")
+    if not raw:
+        print("Local changes: none")
+        return
+    print("Local changes outside committed diff (paths only):")
+    groups = {key: [] for key in ("Conflicted", "Staged", "Unstaged", "Untracked")}
+    for entry in raw.split(bytes([0])):
+        if not entry:
+            continue
+        code = entry[:2]
+        path = entry[3:].decode(errors="surrogateescape")
+        if code == b"??":
+            groups["Untracked"].append(path)
+        elif b"U" in code or code in (b"AA", b"DD"):
+            groups["Conflicted"].append(path)
+        else:
+            if code[:1] != b" ":
+                groups["Staged"].append(path)
+            if code[1:] != b" ":
+                groups["Unstaged"].append(path)
+    for label, paths in groups.items():
+        if paths:
+            print(f"{label} ({len(paths)})")
+            for path in paths[:30]:
+                print(" ", repr(path))
+            if len(paths) > 30:
+                print(f"  ... {len(paths) - 30} more")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("base")
@@ -25,6 +56,7 @@ def main():
     print("Head", head)
     if not args.line:
         print(git("diff", "--no-ext-diff", "--no-textconv", "--stat", start, head, "--").decode())
+        local_scope()
         return
     path, number = args.line
     index = int(number)

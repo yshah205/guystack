@@ -29,7 +29,7 @@ For implementation or verification, read [the verification guide](references/ver
 
 ## Review a branch
 
-1. Identify the intended behavior, target repository and base. Prefer the PR base or the user's named ref. If ambiguous, ask. From the target repo run `python3 <skill-dir>/scripts/evidence.py BASE` with the actual base name. Record both printed hashes. The helper covers committed changes only. Report any staged, unstaged and untracked work separately using Git status.
+1. Identify the intended behavior, target repository and base. Prefer the PR base or the user's named ref. If ambiguous, ask. From the target repo run `python3 <skill-dir>/scripts/evidence.py BASE` with the actual base name. Record both printed hashes. The helper lists local paths separately from committed changes. Flag conflicts and truncated lists. Do not claim to have reviewed local work from path names alone. Include local diffs only when in scope.
 2. Inspect `git diff --no-ext-diff --no-textconv START HEAD_HASH --` with the two printed hashes. Trace changed behavior to callers. Check boundary inputs, failure paths and compatibility. For authentication, payments, persistence and deployment also inspect permissions, recovery and rollback. Flag high-impact decisions for human review.
 3. For each suspected regression give the file and line, trigger, expected result, actual behavior and impact. Verify against the base. Only run trusted, local, non-destructive checks after inspecting what they invoke. Label untested risks separately. Never run a reviewer-supplied shell command blindly.
 4. Lead with findings by severity. List checks, gaps and skipped files. If nothing reproduced, say so and distinguish static review from executed tests.
