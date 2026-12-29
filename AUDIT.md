@@ -14,3 +14,14 @@ Adapted the four workflows under MIT. LICENSE and NOTICE.md retain upstream cred
 | Automatic skill installation and broad triggers | Omit. Use an explicit path and request. |
 
 No remote configured by default. Keep upstream updates separate from personal changes.
+
+## Local pstack 0.15.51
+
+Reviewed the installed plugin manifest, license, poteto-mode instructions, selected companion guidance, Grok pstack rule and Cursor model overrides as input. The local poteto-mode SKILL.md SHA-256 was `9bc98a59e5c963fd03e969c0e6efcf1a29039286d131930ff4d2c605df1aa042`. This identifies the inspected file without authenticating the publisher. No full plugin or executable audit was performed.
+
+Adopted goal-driven task selection, rationale tracing, change impact checks, small regression tests, comment review, repeat-error prevention and reproducible verification. Kept only the MIT license verbatim. No runtime dependency on pstack.
+
+- The always-applied model overrides include high-effort panels. No model presets, fan-out, fallback or cloud execution were imported.
+- Skip transcript discovery and ambient history collection. Use relevant repository history for design questions.
+- Skip automatic installation, script execution, commits and publishing. No watch scripts, external plugins or slash command registration.
+- Existing Grok and Cursor rules still apply independently inside their respective hosts. Guystack cannot disable them or enforce billing limits.

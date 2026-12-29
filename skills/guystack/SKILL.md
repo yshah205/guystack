@@ -1,6 +1,6 @@
 ---
 name: guystack
-description: Use only on explicit request for Guystack branch reviews, bug fixes, code tracing, audits or regression test design.
+description: Use only on explicit request for Guystack development tasks, including implementation, diagnosis, design history, reviews, verification and regression prevention.
 ---
 
 # Guystack
@@ -14,6 +14,18 @@ Use only subscription-based authentication and included allowances for AI work. 
 Check current subscription usage before delegating substantial tasks. Check each applicable quota, including model-specific limits. Warn me at 80% used. Stop using the affected quota at 95% used until it resets. Recheck during long tasks and before continuing near a threshold. If usage or subscription-only access cannot be verified, do not delegate to that provider. Pass these constraints to delegates.
 
 Delegate only if explicitly requested. Check fresh provider readings and billing mode first. Never interpret a model name as a command. If blocked, identify the missing check. Do not silently change providers.
+
+## Choose a workflow
+
+When explicitly invoked, take the goal in plain language. State the observable outcome and one check that could disprove it. Choose the smallest relevant workflow below. Never expand a question or a review into an edit.
+
+- **How** uses Scout. **Why** traces the relevant lines through local Git history and design notes. Cite the decision or commit. Separate inference from documented intent.
+- **Feature or refactor** uses Build. For a change across modules or a public contract, sketch inputs, outputs, ownership and failures first. Identify callers and persisted formats. Check an unchanged caller as well as the new behavior.
+- **Bug** uses Build and Cover. For a cheap regression case, run the failing test first. For retries, compare the first result with the repeated result and confirm a distinct operation still works.
+- **Review** checks changed comments against behavior before examining the diff in depth. Keep explanations of constraints, public docs, license notices and safety warnings. Flag misleading comments without deleting them. Include a caller outside the diff when assessing impact.
+- **Repeated mistake** requires two concrete examples of the same cause. Prefer eliminating the invalid state or adding a focused test. Demonstrate that the guard rejects the mistake and allows a valid case. Propose wider lint or CI changes separately. Do not mine chat logs.
+
+For implementation or verification, read [the verification guide](references/verification.md). Follow the target project's trusted checks. Cite only sources you inspected. Do not claim an independent review unless one actually ran.
 
 ## Review a branch
 
