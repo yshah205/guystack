@@ -1,0 +1,5 @@
+# 0.5 exploratory protocol • frozen before opening tasks
+
+QuixBugs revision 4257f44b0ff1181dedaedee6a447e133219fcebf. Order all JSON test filenames by SHA256 of the exact filename. Take the first six. Reserve the rest. No replacement after failures. Freeze Guystack at 9e867dc. Compare the same subscription CLI model with and without the skill, one fresh single-turn batch per arm. Reverse arm order for Claude versus Codex and Gemini. Skip Grok due to quota. No tools or internet requested. Give only the original buggy source and identical repair instructions. No project context injection for standalone algorithms.
+
+Primary endpoint: number of tasks passing every upstream JSON example. Missing or invalid edits and timeouts count as failures. Keep original failing and reference passing controls. Flag any broken oracle separately. Record per-task results, no cherry-picking, no winner claim from this pilot. Check proposed edits before executing locally. Public training contamination, batch effects, lack of repeats and simple algorithms limit inference. This is an adaptation, not an official score or an evaluation of repository navigation.
