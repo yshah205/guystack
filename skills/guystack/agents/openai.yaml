@@ -1,0 +1,5 @@
+interface:
+  display_name: "Guystack"
+  short_description: "Review a branch or trace behavior with local evidence"
+policy:
+  allow_implicit_invocation: false
