@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Guystack 0.4. Local project discovery, no imports from the target app."""
+import argparse
+import ast
+from collections import Counter, defaultdict
+import os
+from pathlib import Path
+import posixpath
+import re
+import shutil
+import subprocess
+import sys
+
+HOME = Path(__file__).resolve().parent
+NOTES = dict(architecture="Entry points and ownership", conventions="Project conventions",
+             decisions="Decisions and alternatives", mistakes="Repeated mistakes and prevention",
+             verification="Trusted checks and expected behavior", dependencies="External dependencies")
+EXT = (".py", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs")
+
+
+def git(*args):
+    return subprocess.check_output(["git", "--no-optional-locks", *args])
+
+
+def files():
+    return {os.fsdecode(x) for x in git("ls-files", "-z").split(b"\0") if x}
+
+
+def initialize():
+    notes = Path(".guystack")
+    if notes.is_symlink():
+        sys.exit("Refusing linked notes directory")
+    notes.mkdir(exist_ok=True)
+    for key, title in NOTES.items():
+        path = notes / (key + ".md")
+        try:
+            with path.open("x") as f:
+                f.write(f"# {title}\n\nRecord evidence, source paths and date. Keep secrets out.\n")
+            print("Created", path)
+        except FileExistsError:
+            print("Preserved", path)
+
+
+def imports(path, text):
+    parent = posixpath.dirname(path)
+    if path.endswith(".py"):
+        for n in ast.walk(ast.parse(text)):
+            if isinstance(n, ast.Import):
+                for a in n.names:
+                    yield a.name.replace(".", "/")
+            elif isinstance(n, ast.ImportFrom):
+                prefix = posixpath.join(parent, *(['..']*(n.level-1))) if n.level else ""
+                module = posixpath.join(prefix, (n.module or "").replace(".", "/"))
+                if n.module:
+                    yield module
+                for a in n.names:
+                    yield posixpath.join(module, a.name)
+    else:
+        for dep in re.findall(r"""(?:\bfrom\s*|\bimport\s*|\b(?:require|import)\s*\(\s*)['"](\.[^'"]+)['"]""", text):
+            yield posixpath.join(parent, dep)
+
+
+def impact(target, tracked):
+    if target not in tracked:
+        sys.exit("Expected a tracked repository-relative path")
+    edges = defaultdict(set)
+    root = Path.cwd()
+    for name in sorted(tracked):
+        if not name.endswith(EXT):
+            continue
+        p = Path(name)
+        try:
+            if p.resolve() != root / p or not p.is_file() or p.stat().st_size > 1000000:
+                raise ValueError
+            for dep in imports(name, p.read_text(encoding="utf-8-sig")):
+                key = posixpath.normpath(dep)
+                if name.endswith(".py"):
+                    candidates = [base + suf for base in (key, "src/"+key, posixpath.join(posixpath.dirname(name),key))
+                                  for suf in (".py", "/__init__.py")]
+                else:
+                    candidates = [key] + [key + mid + ext for mid in ("", "/index") for ext in EXT[1:]]
+                    if key.endswith(".js"):
+                        candidates.extend([key[:-3]+".ts", key[:-3]+".tsx"])
+                for match in candidates:
+                    if match in tracked:
+                        edges[match].add(name)
+        except (SyntaxError, ValueError, OSError, RuntimeError, RecursionError):
+            print("Skipped", repr(name), file=sys.stderr)
+    seen = frontier = {target}
+    depth = 0
+    while frontier:
+        frontier = set().union(*(edges[x] for x in frontier)) - seen
+        seen = seen | frontier
+        depth += 1
+        for name in sorted(frontier):
+            print("Direct" if depth == 1 else f"Indirect ({depth})", repr(name))
+    if len(seen)==1:
+        print("No tracked importers detected. Dynamic or aliased references may be missing.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="mode", required=True)
+    for mode in ("doctor","context","init"):
+        sub.add_parser(mode)
+    sub.add_parser("impact").add_argument("path")
+    sub.add_parser("review").add_argument("base")
+    sub.add_parser("benchmark")
+    a = parser.parse_args()
+    if a.mode == "doctor":
+        print("Guystack 0.4", HOME, "Python", sys.version.split()[0])
+        for tool in ("git","codex","claude","agy","grok"):
+            print(tool, shutil.which(tool) or "missing")
+        print("Executable availability only. Authentication and quotas unchecked.")
+        return
+    if a.mode == "benchmark":
+        for script in ("probe.py","report.py","compare.py"):
+            subprocess.run([sys.executable, "-B", HOME/"benchmark"/script], check=True)
+        return
+    os.chdir(os.fsdecode(git("rev-parse","--show-toplevel").rstrip(b"\n")))
+    if a.mode == "init":
+        initialize()
+    elif a.mode == "review":
+        subprocess.run([sys.executable, HOME/"skills/guystack/scripts/evidence.py","--",a.base],check=True)
+    elif a.mode == "impact":
+        impact(a.path,files())
+    else:
+        tracked = files()
+        print("Root",repr(str(Path.cwd())), "Tracked",len(tracked))
+        print("Source",dict(Counter(Path(x).suffix for x in tracked if x.endswith(EXT))))
+        print("Top directories",Counter(x.split("/")[0] for x in tracked if "/" in x).most_common(10))
+        for x in sorted(tracked):
+            if Path(x).name in {"package.json","pyproject.toml","Cargo.toml","go.mod","Makefile","AGENTS.md","README.md","requirements.txt"}:
+                print("Guide or manifest",repr(x))
+        for key in NOTES:
+            path = Path(".guystack")/(key+".md")
+            if path.resolve()==Path.cwd()/path and path.is_file():
+                print("Note",path)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError,subprocess.CalledProcessError) as e:
+        sys.exit(str(e))

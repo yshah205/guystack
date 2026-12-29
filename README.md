@@ -1,6 +1,6 @@
 # Guystack
 
-Personal development workflows for T3 Code. Version 0.3 runs locally with Git and Python 3.9+. No installer, model runner, hooks or automatic updates.
+Personal development workflows for T3 Code. Version 0.4 runs locally with Git and Python 3.9+. No installer, model runner, hooks or automatic updates.
 
 ## Review a branch
 
@@ -35,3 +35,16 @@ See the [verification guide](skills/guystack/references/verification.md) for rea
 The summary separates committed changes from conflicts, staged edits, unstaged edits and untracked files. Each category shows up to 30 paths. One file may appear twice. Renames appear as deletion and addition. Ignored files are excluded. Only use trusted repositories, since Git status can use local filters. Review paths for sensitive names before sharing.
 
 Run `python3 check_links.py` to compare common local skill paths with this checkout. A shared file does not establish that a host loaded it. See [evaluation](EVALUATION.md) for the difference between CLI checks and measuring actual review quality.
+
+## 0.4 • local CLI
+
+Run the executable from this checkout or link it into your PATH. Use in trusted Git projects. No provider calls, package installs or application code execution are needed. Git operations may use the project's configured filters.
+
+- `guystack doctor` checks local executable paths only.
+- `guystack context` inventories tracked source, manifests, directories and project notes.
+- `guystack impact src/example.py` reports potential direct and transitive importers using tracked paths and current worktree contents. Python AST and approximate JS/TS relative import matching cover common cases. Sibling and src layouts are heuristics. Comments, aliases, re-exports, dynamic imports and runtime configuration can cause inaccurate results. Skips linked, unreadable and large files over 1 MB.
+- `guystack init` creates six editable Markdown notes under .guystack in the target Git root. Existing notes are preserved. No automatic learning, commit or upload.
+- `guystack review main` summarizes committed and local scope against a named base.
+- `guystack benchmark` rescores stored results offline. Run `python3 -B -m unittest discover -v` to test the CLI itself.
+
+Invoke Guystack explicitly. The CLI is independent of skill discovery and never activates global rules.

@@ -35,3 +35,9 @@ One run per condition with correlated comments and two PRs cannot establish sign
 | Grok 4.7 | 21 | 23 | 4 → 2 | 0 → 0 |
 
 86 vs 87 correct across 100 repeated decisions on the same 25 claims. Only three decisions changed. This is insufficient evidence for default activation. Treat the Grok improvement and Claude decline as hypotheses for replication.
+
+## 0.4 replay
+
+One new guided response per subscription using the same models, triage prompt generator, patches, order and labels. Earlier baseline and 0.3 responses are reused. These are familiar cases and the new guidance was written after seeing previous results. This measures static decisions, not CLI impact or generalization.
+
+Correct out of 25 (baseline / 0.3 / 0.4): Codex 23/23/22, Claude 17/16/18, Gemini 25/25/25, Grok 21/23/22. Total 86/87/87. No false positives in the new responses. Run guystack benchmark to rescore.
