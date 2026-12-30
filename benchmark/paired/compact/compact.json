@@ -1,0 +1,9 @@
+{
+  "seconds": 5.4,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3629,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 627
+  }
+}
