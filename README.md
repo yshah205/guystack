@@ -1,5 +1,6 @@
 # Guystack
 
+[Product requirements and implementation roadmap](PRODUCT.md)
 Personal development workflows for T3 Code. Version 0.5 runs locally with Git and Python 3.9+. No installer, model runner, hooks or automatic updates.
 
 ## Review a branch
