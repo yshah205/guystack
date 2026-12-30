@@ -1,7 +1,7 @@
 # Guystack
 
 [Product requirements and implementation roadmap](PRODUCT.md)
-Personal development workflows for T3 Code. Version 0.5 runs locally with Git and Python 3.9+. No installer, model runner, hooks or automatic updates.
+Personal development workflows for T3 Code. Version 0.6 runs locally with Git and Python 3.9+. No model runner, hooks or automatic updates.
 
 ## Review a branch
 
@@ -48,8 +48,20 @@ Run the executable from this checkout or link it into your PATH. Use in trusted 
 - `guystack review main` summarizes committed and local scope against a named base.
 - `guystack benchmark` rescores stored results offline. Run `python3 -B -m unittest discover -v` to test the CLI itself.
 
-Invoke Guystack explicitly. The CLI is independent of skill discovery and never activates global rules.
+The optional detailed skill still requires explicit invocation. The CLI is independent of skill discovery and never activates global rules.
 
 ## 0.5 • external repair pilot
 
 Run `guystack benchmark` to replay the saved evaluations, including [six QuixBugs repairs](benchmark/repair/README.md). No provider calls. Only run from a trusted Guystack checkout. The repair runner executes bundled Python in subprocesses and is not a security sandbox.
+
+## 0.6 • persistent development policy
+
+[Policy](POLICY.md) is copied into existing user instructions alongside the spending rules. The CLI never routes model calls. A file check cannot verify a host loaded its instructions, enforce quotas or guarantee successful delegation.
+
+Run from the checkout:
+
+    python3 activation.py status
+    python3 activation.py install codex claude gemini
+    python3 activation.py remove codex claude gemini
+
+Remove before editing or upgrading the policy, then reinstall. The updater refuses mismatched managed blocks. Changes are atomic per file. After a change, start a fresh session and ask the model to identify its loaded development policy version without using tools. Grok and Cursor are intentionally outside the active rollout. Do not install over conflicting rules.

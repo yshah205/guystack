@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guystack 0.5. Local project discovery, no imports from the target app."""
+"""Guystack 0.6. Local project discovery, no imports from the target app."""
 import argparse
 import ast
 from collections import Counter, defaultdict
@@ -108,7 +108,7 @@ def main():
     sub.add_parser("benchmark")
     a = parser.parse_args()
     if a.mode == "doctor":
-        print("Guystack 0.5", HOME, "Python", sys.version.split()[0])
+        print("Guystack 0.6", HOME, "Python", sys.version.split()[0])
         for tool in ("git","codex","claude","agy","grok"):
             print(tool, shutil.which(tool) or "missing")
         print("Executable availability only. Authentication and quotas unchecked.")
