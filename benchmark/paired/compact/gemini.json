@@ -1,0 +1,41 @@
+{
+  "base": {
+    "usage": {
+      "input_tokens": 18277,
+      "output_tokens": 670,
+      "thinking_tokens": 606,
+      "cache_read_tokens": 0,
+      "total_tokens": 18947
+    },
+    "seconds": 4.93,
+    "requests_pass": true,
+    "football_pass": true,
+    "invalid_patch": false
+  },
+  "full": {
+    "usage": {
+      "input_tokens": 18653,
+      "output_tokens": 637,
+      "thinking_tokens": 563,
+      "cache_read_tokens": 0,
+      "total_tokens": 19290
+    },
+    "seconds": 5.06,
+    "requests_pass": true,
+    "football_pass": true,
+    "invalid_patch": false
+  },
+  "compact": {
+    "usage": {
+      "input_tokens": 18416,
+      "output_tokens": 785,
+      "thinking_tokens": 721,
+      "cache_read_tokens": 0,
+      "total_tokens": 19201
+    },
+    "seconds": 5.52,
+    "requests_pass": true,
+    "football_pass": true,
+    "invalid_patch": false
+  }
+}
