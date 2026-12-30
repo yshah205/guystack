@@ -114,7 +114,7 @@ def main():
         print("Executable availability only. Authentication and quotas unchecked.")
         return
     if a.mode == "benchmark":
-        for script in ("probe.py","report.py","compare.py","repair/score.py"):
+        for script in ("probe.py","report.py","compare.py","repair/score.py","paired/summary.py"):
             subprocess.run([sys.executable, "-B", HOME/"benchmark"/script], check=True)
         return
     os.chdir(os.fsdecode(git("rev-parse","--show-toplevel").rstrip(b"\n")))

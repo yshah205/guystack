@@ -1,0 +1,44 @@
+{
+  "claude-base": {
+    "edit_sha256": "c0ff1eec1ae3622fa3d1dcbc34a121f8c569fc74e40a605c735ffd4c269ba59c",
+    "seconds": 6.12,
+    "usage": {
+      "cache_creation_input_tokens": 3341,
+      "cache_read_input_tokens": 649,
+      "input_tokens": 2,
+      "output_tokens": 742
+    }
+  },
+  "claude-guided": {
+    "edit_sha256": "c0ff1eec1ae3622fa3d1dcbc34a121f8c569fc74e40a605c735ffd4c269ba59c",
+    "seconds": 6.58,
+    "usage": {
+      "cache_creation_input_tokens": 4030,
+      "cache_read_input_tokens": 649,
+      "input_tokens": 2,
+      "output_tokens": 742
+    }
+  },
+  "codex-base": {
+    "edit_sha256": "c0ff1eec1ae3622fa3d1dcbc34a121f8c569fc74e40a605c735ffd4c269ba59c",
+    "seconds": 5.04,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 9344,
+      "input_tokens": 12907,
+      "output_tokens": 76,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "codex-guided": {
+    "edit_sha256": "c0ff1eec1ae3622fa3d1dcbc34a121f8c569fc74e40a605c735ffd4c269ba59c",
+    "seconds": 4.26,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 9344,
+      "input_tokens": 13852,
+      "output_tokens": 63,
+      "reasoning_output_tokens": 0
+    }
+  }
+}
