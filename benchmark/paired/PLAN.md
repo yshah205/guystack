@@ -1,0 +1,5 @@
+# 0.6 validation gate
+
+Freeze fd8973e. Run Codex Astra Low and Claude Sonnet with tool-free identical source excerpts, no test answers, and either spending rules alone or spending rules plus POLICY.md. Counterbalance order. Reject baseline contamination via a preamble check. Skip Grok near cutoff and Gemini after temporary HOME caused a keychain warning. No credential changes.
+
+One public SWE-bench Verified task (psf__requests-1142, first Requests ID sorted as text) and a separate synthetic regression in a disposable Football Play Labeler 641f1fe snapshot (membership check uses keep instead of seen). These are constrained edit tasks, not an official SWE-bench run. Upstream test_no_content_length and test_basic_building, local duplicate and missing player tests. Count success only when both corresponding checks pass. Compare total reported tokens including cache reads within each provider, not between providers. One batch each is exploratory. Require repeated unseen end-to-end tasks with no quality loss and lower total tokens before expanding activation. No automatic role approvals.
