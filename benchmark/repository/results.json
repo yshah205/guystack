@@ -1,0 +1,44 @@
+{
+  "base": {
+    "exit": 0,
+    "passed": true,
+    "changed": [
+      "requests/sessions.py"
+    ],
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 7839,
+      "cache_read_input_tokens": 14129,
+      "output_tokens": 793
+    },
+    "seconds": 8.32
+  },
+  "compact": {
+    "exit": 0,
+    "passed": true,
+    "changed": [
+      "requests/sessions.py"
+    ],
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 4056,
+      "cache_read_input_tokens": 24736,
+      "output_tokens": 693
+    },
+    "seconds": 6.83
+  },
+  "full": {
+    "exit": 0,
+    "passed": true,
+    "changed": [
+      "requests/sessions.py"
+    ],
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 4922,
+      "cache_read_input_tokens": 26733,
+      "output_tokens": 966
+    },
+    "seconds": 8.24
+  }
+}
