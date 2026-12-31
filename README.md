@@ -1,7 +1,7 @@
 # Guystack
 
 [Product requirements](PRODUCT.md) · [Release plan](ROADMAP.md)
-Personal development workflows for T3 Code. Version 0.6 runs locally with Git and Python 3.9+. No model runner, hooks or automatic updates.
+Personal development workflows for T3 Code. Version 0.7 runs locally with Git and Python 3.9+. No model runner, hooks or automatic updates.
 
 ## Review a branch
 
@@ -54,7 +54,7 @@ The optional detailed skill still requires explicit invocation. The CLI is indep
 
 Run `guystack benchmark` to replay the saved evaluations, including [six QuixBugs repairs](benchmark/repair/README.md). No provider calls. Only run from a trusted Guystack checkout. The repair runner executes bundled Python in subprocesses and is not a security sandbox.
 
-## 0.6 • persistent development policy
+## 0.7 • persistent development policy
 
 [Policy](POLICY.md) is copied into existing user instructions alongside the spending rules. The CLI never routes model calls. A file check cannot verify a host loaded its instructions, enforce quotas or guarantee successful delegation.
 
@@ -65,3 +65,25 @@ Run from the checkout:
     python3 activation.py remove codex claude gemini
 
 Remove before editing or upgrading the policy, then reinstall. The updater refuses mismatched managed blocks. Changes are atomic per file. After a change, start a fresh session and ask the model to identify its loaded development policy version without using tools. Grok and Cursor are intentionally outside the active rollout. Do not install over conflicting rules.
+
+## Usage check
+
+`python3 -B usage.py [claude codex gemini]` reports each provider's billing
+route and usage windows without calling a model. It exits 0 only when every
+named provider is eligible. Claude's route comes from `claude auth status`
+and its windows from the `/usage` screen, opened in the empty folder
+`~/.guystack/usage-probe`, which is trusted on first use. Codex's windows come from
+the newest rate-limit event in `~/.codex/sessions`, so they go stale between
+Codex turns. Antigravity keeps no local usage data, so Gemini always reports
+blocked. An API-key or cloud-billing override blocks the provider. The
+thresholds and freshness rules are those in `quota.py`.
+
+## Handoff note
+
+`python3 -B handoff.py write --provider NAME < note.json` saves a note for the
+current folder in `~/.guystack/handoffs`, outside the repository. The JSON
+needs `goal` and `next`. `planned`, `built`, `verified`, `running` and `risks`
+are optional lists. The script adds the time, Git branch, HEAD, changed paths
+and the provider's usage check. `python3 -B handoff.py show` prints the note
+and warns when HEAD, the branch or the working-tree diff has changed since it
+was written. The previous note is kept as `.prev.md`.

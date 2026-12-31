@@ -1,6 +1,6 @@
 # Guystack product requirements
 
-The 0.6 policy applies through user instructions on configured hosts. The detailed skill is optional. Grok is excluded pending user reactivation.
+The 0.7 policy applies through user instructions on configured hosts. The detailed skill is optional. Grok is excluded pending user reactivation.
 ## Goal
 
 Complete more verified development work within the four existing subscriptions, maintaining quality through each reset. Minimize total tokens per successful task including context, failed attempts, handoffs and review. No savings have been established yet.

@@ -2,7 +2,7 @@
 
 Static review of [ostack f4fdc38](https://github.com/omaribrahim6/ostack/tree/f4fdc38e4091f7ec8f253af03d3c1f989a9734b6). Scope covers skill instructions and helper risks. No assurance about the external npx installer, evaluation suite, dependencies or future revisions. No upstream code was executed.
 
-Adapted the four workflows under MIT. LICENSE and NOTICE.md retain upstream credits. Paths in the credits refer to upstream. Guystack has its own implementation.
+Adapted the four workflows under MIT. licenses/ostack.txt and NOTICE.md retain upstream credits. Paths in the credits refer to upstream. Guystack has its own implementation.
 
 | Upstream behavior | Local decision |
 | --- | --- |

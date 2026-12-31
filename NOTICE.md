@@ -15,7 +15,7 @@ It also builds on:
 - [t3-pstack](https://github.com/chhoumann/t3-pstack) by Christian Bager Bach Houmann, the T3 Code port. The reviewer brief in `skills/ostack/SKILL.md` and `evals/brief.md` is adapted from its `interrogate` skill, and the model lines use its format.
 - [T3 Code](https://github.com/pingdotgg/t3code) by T3 Tools Inc. The code in `evals/cases/` is trimmed from it, and `evals/scout/`, `evals/sweep/`, and `evals/cover/` test against it.
 
-All three are MIT licensed, under the same terms as [LICENSE](LICENSE):
+All three are MIT licensed, under the same terms as the [ostack license](licenses/ostack.txt):
 
 - pstack: Copyright (c) 2026 Lauren Tan
 - t3-pstack: Copyright (c) 2026 Christian Bager Bach Houmann
@@ -23,4 +23,4 @@ All three are MIT licensed, under the same terms as [LICENSE](LICENSE):
 
 ## Guystack adaptations
 
-Guystack 0.2 draws directly from Lauren Tan's pstack 0.15.51. See [pstack license](licenses/pstack.txt). The original ostack credits above refer to paths in ostack.
+Guystack 0.2 draws directly from Lauren Tan's pstack 0.15.51. See [pstack license](licenses/pstack.txt). Guystack's adaptations of ostack retain its notice in [ostack license](licenses/ostack.txt). The original ostack credits above refer to paths in ostack.
